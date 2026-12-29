@@ -23,7 +23,6 @@ class MonteCarloAI(SuperTicTacToe):
         """
         available_moves = [(self.next_board,i) for i in range(9) if self.next_board != -1 and self.board[self.next_board].board[i] == " "]
         if self.next_board == -1:
-            print('here')
             available_moves = [(i,j) for i in range(9) for j in range(9) if self.meta_board[i] == " " and self.board[i].board[j] == " "]
 
         # store wins and total simulations for each possible move
@@ -34,14 +33,18 @@ class MonteCarloAI(SuperTicTacToe):
             for _ in range(self.iter):
                 board_copy = deepcopy(self.board)
                 meta_board_copy = deepcopy(self.meta_board)
-                next_board_copy = deepcopy(self.next_board)
-
-                board_copy[move[0]].board[move[1]] = player
+                row, cell = move
+                mini = board_copy[row]
+                mini.play(player, cell)
+                if mini.check_win():
+                    meta_board_copy[row] = player
+                elif mini.check_draw():
+                    meta_board_copy[row] = 'D'
 
                 temp_game = MonteCarloAI()
                 temp_game.board = board_copy
                 temp_game.meta_board = meta_board_copy
-                temp_game.next_board = next_board_copy
+                temp_game.next_board = cell if meta_board_copy[cell] == ' ' else -1
                 result = temp_game._simulate_game(player)
 
                 if result == player:

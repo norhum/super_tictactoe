@@ -76,14 +76,14 @@ class SuperTicTacToe():
 
     def check_win(self):
         for i in range(3):
-            if self.meta_board[3*i] == self.meta_board[3*i+1] == self.meta_board[3*i+2] != " ":
+            if self.meta_board[3*i] == self.meta_board[3*i+1] == self.meta_board[3*i+2] in ("X", "O"):
                 return True
-            if self.meta_board[i] == self.meta_board[i+3] == self.meta_board[i+6] != " ":
+            if self.meta_board[i] == self.meta_board[i+3] == self.meta_board[i+6] in ("X", "O"):
                 return True
 
-        if self.meta_board[0] == self.meta_board[4] == self.meta_board[8] != " ":
+        if self.meta_board[0] == self.meta_board[4] == self.meta_board[8] in ("X", "O"):
             return True
-        if self.meta_board[2] == self.meta_board[4] == self.meta_board[6] != " ":
+        if self.meta_board[2] == self.meta_board[4] == self.meta_board[6] in ("X", "O"):
             return True
 
         return False
